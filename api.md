@@ -9,10 +9,10 @@ Custom API REST to interact with all the services in a standard, unified way.
 ### `GET` `/v1/products`
 Returns the list of products.
 
-##### `...&filter[category]=XXXXXX,YYYYYY...`
+##### `...&categories=XXXXXX,YYYYYY...`
 **Filters** the products by the specified categories.
 
-##### `...&filter[allergies]=XXXXXX,YYYYYY...`
+##### `...&allergies=XXXXXX,YYYYYY...`
 Returns the products that **do not** contain the specified allergies.
 
 ## Session:
@@ -20,11 +20,11 @@ Returns the products that **do not** contain the specified allergies.
 ### `GET` `/v1/sessions`
 Returns all the sessions.
 
-#### `...&filter[in_progress]=boolean...`
+#### `...&in_progress=boolean...`
 **Filters** the sessions by the specified in_progress value.
 The value must be `true` or `false`.
 
-#### `...&filter[table_id]=XXXXXX...`
+#### `...&table_id=XXXXXX...`
 **Filters** the sessions by the specified table id.
 
 ### `POST` `/v1/sessions/:table_id`
@@ -35,7 +35,7 @@ Ends the session of the current in_progress session.
 
 ## Orders:
 
-### `GET` `/v1/orders/:session_id/total`
+### `GET` `/v1/orders/:session_id`
 Obtains all the orders of the specified session and generates the total bill.
 
 ### `POST` `/v1/orders/:session_id`
