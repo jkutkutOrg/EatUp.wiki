@@ -9,11 +9,11 @@ Custom API REST to interact with all the services in a standard, unified way.
 ### `GET` `/v1/products`
 Returns the list of products.
 
-##### `...&categories=XXXXXX,YYYYYY...`
-**Filters** the products by the specified categories.
+##### `...&category=XXXXXX...`
+**Filters** the products by the specified category. Can be used multiple times.
 
-##### `...&allergies=XXXXXX,YYYYYY...`
-Returns the products that **do not** contain the specified allergies.
+##### `...&allergy=XXXXXX...`
+Returns the products that **do not** contain the specified allergy. Can be used multiple times.
 
 ## Session:
 
