@@ -15,22 +15,22 @@ erDiagram
     }
 
     product-allergy {
-        id product
-        id allergy
+        id product_id
+        id allergy_id
     }
 
     product ||--o{ product-allergy : contains
     product-allergy }o--|| allergy: present_in
 
     product-category {
-        id product
-        id category
+        id product_id
+        id category_id
     }
 
     product ||--|| product-category : categorized
 
     category {
-        id category
+        id id
         str name
     }
 
@@ -42,14 +42,14 @@ erDiagram
     }
 
     orders-product {
-        id orders
-        id product
+        id orders_id
+        id product_id
         int quantity
     }
 
     session {
         id id
-        id table_id
+        str table_id
         boolean in_progress
     }
 
