@@ -42,7 +42,7 @@ erDiagram
     }
 
     orders-product {
-        id orders_id
+        id order_id
         id product_id
         int quantity
     }
