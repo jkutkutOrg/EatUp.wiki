@@ -27,6 +27,9 @@ The value must be `true` or `false`.
 #### `...&table_id=XXXXXX...`
 **Filters** the sessions by the specified table id.
 
+### `GET` `/v1/session_id/:simple_id`
+Returns the session id of the specified simple id.
+
 ### `POST` `/v1/sessions/:table_id`
 Creates a new session and returns the session id.
 

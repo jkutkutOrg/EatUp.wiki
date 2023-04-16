@@ -53,7 +53,13 @@ erDiagram
         boolean in_progress
     }
 
+    map_session_uuid {
+        str simple_id
+        id session_id
+    }
+
     orders-product }|--|| orders : generate
     product ||--|{ orders-product : is_ordered
     session ||--o{ orders: registers
+    map_session_uuid ||--|| session : translates
 ```
