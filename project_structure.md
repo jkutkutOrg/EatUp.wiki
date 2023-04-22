@@ -3,11 +3,17 @@
 stateDiagram-v2
   [*] --> setup_service
   setup_service --> EatUp
+
   state setup_service {
-    layout_editor
-    product_editor
-    services_handler
-    install
+    state back:private {
+      layout_editor
+      product_editor
+      services_handler
+      install
+    }
+    state front:public {
+      web
+    }
   }
 
   state EatUp {
