@@ -30,10 +30,10 @@ The value must be `true` or `false`.
 ### `GET` `/v1/session_id/:simple_id`
 Returns the session id of the specified simple id.
 
-### `POST` `/v1/sessions/:table_id`
+### `POST` `/v1/session/:table_id`
 Creates a new session and returns the session id.
 
-### `PATCH` `/v1/sessions/:session_id/end`
+### `PATCH` `/v1/session/:session_id/end`
 Ends the session of the current in_progress session.
 
 ## Orders:
