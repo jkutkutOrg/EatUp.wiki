@@ -68,7 +68,7 @@ The average preparation time for each product will be stored in the system, allo
 MODULE 3: TABLE MANAGEMENT
 This module will focus on managing the tables in the restaurant, including their status and availability. A visual map of the restaurant's layout will be displayed, with icons representing each table. We will need the number of the tables and the disposition of each one on the restaurant. Clicking on a table icon will bring up a window with information about the table's orders, such as the products ordered, the status of the orders, and any special requests.
 
-The system will allow staff to view the status of multiple tables at once, perhaps in a table or grid format that summarizes the status of each table. TODO: Look in depth how to use Canvas in Android https://developer.android.com/.../Canvas. This will enable staff to quickly see which tables need attention and to keep track of table availability.
+The system will allow staff to view the status of multiple tables at once, perhaps in a table or grid format that summarizes the status of each table. TODO: Look in depth how to use Canvas in Android [https://developer.android.com/.../Canvas](https://developer.android.com/reference/android/graphics/Canvas). This will enable staff to quickly see which tables need attention and to keep track of table availability.
 
 MODULE 4: TAKE-AWAYS
 Thoughts ??? If we have time, I think it will be a great addition to the web version jeje.
