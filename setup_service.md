@@ -2,28 +2,67 @@
 The UI can start at `start_menu`, `install_menu` or `services_handler`.
 ```mermaid
 flowchart TD
-    start_menu
-    install_menu
-    product_editor_menu
+    %% --------- Definition ---------
+    start_menu[Start  Menu]
+    install_menu[Install Menu]
+    product_editor_menu>Product Editor]
     %%layout_editor_menu
     installer{install}
-    services_handler
+    services_handler_menu[Services Handler]
 
+    %% --------- Codes ---------
+    start_menu -. not_created .-> start_menu
+    install_menu -. created .-> install_menu
+    services_handler_menu -. installed .-> services_handler_menu
+
+    %% --------- Relations ---------
     start_menu -- begin --> install_menu
 
     install_menu --> installer
     install_menu --> product_editor_menu --> install_menu
     %%install_menu --> layout_editor_menu --> install_menu
 
-    installer -- success --> services_handler
+    installer -- success --> services_handler_menu
     installer -- failure --> install_menu
 
-    services_handler -- start --> services_handler
-    services_handler -- stop --> services_handler
-    services_handler -- uninstall --> start_menu
+    services_handler_menu -- start --> services_handler_menu
+    services_handler_menu -- stop --> services_handler_menu
+    services_handler_menu -- uninstall --> start_menu
 ```
 
 # API:
+## Status:
+### `GET` `/status`
+Return the current status of the project.
+
+The `state`s are:
+- `not_created`: The project is not installed nor created.
+- `created`: The project is created but not installed.
+- `installed`: The project is created and installed.
+
+```json
+{
+    "state": "installed"
+}
+```
+
+### `POST` `/create`
+Creates the project.
+
+### `POST` `/install`
+Installs the project:
+- Creates the database with the script in the project.
+
+### `POST` `/uninstall`
+Uninstalls the project:
+- Stops all the microservices.
+- Deletes the database.
+- Deletes the project.
+
+## Installation:
+### `PATCH` `/create/script`
+Updates the script for the db.
+
 ## Microservices:
 ### `GET` `/microservices`
 Returns the list of microservices.
