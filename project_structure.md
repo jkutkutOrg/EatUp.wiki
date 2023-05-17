@@ -6,7 +6,7 @@ stateDiagram-v2
 
   state setup_service {
     state back:private {
-      layout_editor
+      %%layout_editor
       product_editor
       services_handler
       install
@@ -39,12 +39,12 @@ stateDiagram-v2
       bill_generator
     }
 
-    state kitchen_service {
-      orders_queue
-    }
+    %%state kitchen_service {
+    %%  orders_queue
+    %%}
 
     server_service --> order_service
-    server_service --> kitchen_service
+    %%server_service --> kitchen_service
     server_service --> staff_service
   }
 ```

@@ -1,8 +1,27 @@
-## Features:
-- layout_editor
-- product_editor
-- services_handler
-- install
+# UI:
+The UI can start at `start_menu`, `install_menu` or `services_handler`.
+```mermaid
+flowchart TD
+    start_menu
+    install_menu
+    product_editor_menu
+    %%layout_editor_menu
+    installer{install}
+    services_handler
+
+    start_menu -- begin --> install_menu
+
+    install_menu --> installer
+    install_menu --> product_editor_menu --> install_menu
+    %%install_menu --> layout_editor_menu --> install_menu
+
+    installer -- success --> services_handler
+    installer -- failure --> install_menu
+
+    services_handler -- start --> services_handler
+    services_handler -- stop --> services_handler
+    services_handler -- uninstall --> start_menu
+```
 
 # API:
 ## Microservices:
