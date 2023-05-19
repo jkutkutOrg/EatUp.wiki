@@ -32,7 +32,7 @@ flowchart TD
 
 # API:
 ## Status:
-### `GET` `/status`
+### `GET` `/api/v1/status`
 Return the current status of the project.
 
 The `state`s are:
@@ -46,25 +46,25 @@ The `state`s are:
 }
 ```
 
-### `POST` `/create`
+### `POST` `/api/v1/create`
 Creates the project.
 
-### `POST` `/install`
+### `POST` `/api/v1/install`
 Installs the project:
 - Creates the database with the script in the project.
 
-### `POST` `/uninstall`
+### `POST` `/api/v1/uninstall`
 Uninstalls the project:
 - Stops all the microservices.
 - Deletes the database.
 - Deletes the project.
 
 ## Installation:
-### `PATCH` `/create/script`
+### `PATCH` `/api/v1/create/script`
 Updates the script for the db.
 
 ## Microservices:
-### `GET` `/microservices`
+### `GET` `/api/v1/microservices`
 Creates a stream of messages detailing the state of all microservices.
 
 ```json
@@ -82,12 +82,12 @@ Creates a stream of messages detailing the state of all microservices.
 }
 ```
 
-### **NOT IMPLEMENTED** `POST` `/microservices/stop/:microservice_name`
+### **NOT IMPLEMENTED** `POST` `/api/v1/microservices/stop/:microservice_name`
 Stops the specified microservice.
 
 If it is already stopped or doesn't exist, does nothing.
 
-### **NOT IMPLEMENTED** `POST` `/microservices/start/:microservice_name`
+### **NOT IMPLEMENTED** `POST` `/api/v1/microservices/start/:microservice_name`
 Starts the specified microservice.
 
 If already running, does nothing.
