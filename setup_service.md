@@ -41,17 +41,14 @@ The `state`s are:
 - `installed`: The project is created and installed.
 
 ```json
-{
-    "state": "installed"
-}
+"installed"
 ```
 
 ### `POST` `/api/v1/create`
-Creates the project.
+Creates the project. It can only be called if the project is not created.
 
 ### `POST` `/api/v1/install`
-Installs the project:
-- Creates the database with the script in the project.
+Installs the project. Creates the database. It can only be called if the project is created.
 
 ### `POST` `/api/v1/uninstall`
 Uninstalls the project:
@@ -60,7 +57,7 @@ Uninstalls the project:
 - Deletes the project.
 
 ## Installation:
-### `PATCH` `/api/v1/create/script`
+### **NOT IMPLEMENTED** `PATCH` `/api/v1/create/script`
 Updates the script for the db.
 
 ## Microservices:
@@ -82,12 +79,12 @@ Creates a stream of messages detailing the state of all microservices.
 }
 ```
 
-### **NOT IMPLEMENTED** `POST` `/api/v1/microservices/stop/:microservice_name`
+###  `POST` `/api/v1/microservices/stop/:microservice_name`
 Stops the specified microservice.
 
 If it is already stopped or doesn't exist, does nothing.
 
-### **NOT IMPLEMENTED** `POST` `/api/v1/microservices/start/:microservice_name`
+### `POST` `/api/v1/microservices/start/:microservice_name`
 Starts the specified microservice.
 
 If already running, does nothing.
