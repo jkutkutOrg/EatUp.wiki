@@ -66,16 +66,20 @@ Creates a stream of messages detailing the state of all microservices.
 
 ```json
 {
+    "id": "id",
     "name": "eatup_db",
-    "state": "running",
-    "requires": []
+    "state": "Running",
+    "ip": "172.17.0.4",
+    "port": "",
 }
 ```
 ```json
 {
+    "id": "id",
     "name": "eatup_server",
-    "state": "not_found",
-    "requires": ["eatup_db"]
+    "state": "NotFound",
+    "ip": null,
+    "port": null,
 }
 ```
 
