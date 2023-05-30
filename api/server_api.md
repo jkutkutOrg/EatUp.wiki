@@ -266,6 +266,28 @@ This is the result
 }
 ```
 
+### Attempt to get the session_id with an invalid simple_id `XXXXXX YYYYYY ZZZZZZ`
+
+```javascript
+fetch("/api/v1/api/v1/session_id/XXXXXX YYYYYY ZZZZZZ", {
+  method: "GET",
+})
+.then(response => response.json()) // If valid
+//.then(response => response.text()) // If invalid
+.then(json => console.log(json));
+.catch(error => console.error(error));
+```
+
+Response:
+
+This is the result
+
+```json
+409
+
+No session with id XXXXXX YYYYYY ZZZZZZ
+```
+
 </details>
 
 </details>
@@ -337,7 +359,7 @@ There is already a session in progress for table mesa
 
 <details><summary> <b>PATCH <code>/api/v1/session/:session_id/end</code></b></summary>
 
-End a session
+Make sure to end this session.
 
 ### Parameters
 
@@ -368,6 +390,28 @@ This is the result
 200
 
 "Session ended"
+```
+
+### Attempt to end a session with invalid session_id `AAAAAAA`
+
+```javascript
+fetch("/api/v1/api/v1/session/AAAAAAA/end", {
+  method: "PATCH",
+})
+.then(response => response.json()) // If valid
+//.then(response => response.text()) // If invalid
+.then(json => console.log(json));
+.catch(error => console.error(error));
+```
+
+Response:
+
+This is the result
+
+```json
+409
+
+Invalid session id
 ```
 
 </details>
@@ -450,6 +494,28 @@ This is the result
   },
   ...
 ]
+```
+
+### Attempt to get all the orders with invalid session_id `AAAAAAA`
+
+```javascript
+fetch("/orders/api/v1/orders/session/AAAAAAA", {
+  method: "GET",
+})
+.then(response => response.json()) // If valid
+//.then(response => response.text()) // If invalid
+.then(json => console.log(json));
+.catch(error => console.error(error));
+```
+
+Response:
+
+This is the result
+
+```json
+409
+
+Invalid session id
 ```
 
 </details>
