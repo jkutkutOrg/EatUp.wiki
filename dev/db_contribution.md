@@ -1,0 +1,6 @@
+- [ ] manual of use / docs
+  - [ ] Project structure:
+    - Differentiate between the setup_server and front in microservice
+  - [ ] Setup
+  - [ ] DB contribution
+    - Both imgs/resources in public directory and initial db script must be updated and the image rebuilt.

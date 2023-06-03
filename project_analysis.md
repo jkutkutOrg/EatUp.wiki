@@ -1,4 +1,4 @@
-Here you can find the indivial project analysis made to come up with the dimesions of the project.
+Here you can find the individual project analysis made to come up with the dimensions of the project.
 
 # Client prespective: By alexeses
 To have a functional version and start working optimally, I was thinking of the following:
