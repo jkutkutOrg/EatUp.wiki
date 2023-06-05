@@ -424,7 +424,7 @@ Invalid session id
 
 Logic to manage the orders made by the clients in a session.
 
-<details><summary> <b>GET <code>/orders/session/:session_id</code></b></summary>
+<details><summary> <b>GET <code>/orders/:session_id</code></b></summary>
 
 Fetch all the orders of a session
 
@@ -440,7 +440,7 @@ Fetch all the orders of a session
 ### Get all the orders of the session with id `AAAAAAA`
 
 ```javascript
-fetch("/orders/api/v1/orders/session/AAAAAAA", {
+fetch("/orders/api/v1/orders/AAAAAAA", {
   method: "GET",
 })
 .then(response => response.json()) // If valid
@@ -499,7 +499,7 @@ This is the result
 ### Attempt to get all the orders with invalid session_id `AAAAAAA`
 
 ```javascript
-fetch("/orders/api/v1/orders/session/AAAAAAA", {
+fetch("/orders/api/v1/orders/AAAAAAA", {
   method: "GET",
 })
 .then(response => response.json()) // If valid
@@ -522,7 +522,7 @@ Invalid session id
 
 </details>
 
-<details><summary> <b>POST <code>/orders/session/:session_id</code></b></summary>
+<details><summary> <b>POST <code>/orders/:session_id</code></b></summary>
 
 Create a new order in a session
 
@@ -538,7 +538,7 @@ Create a new order in a session
 ### Create a new order in the session with id `AAAAAAA`
 
 ```javascript
-fetch("/orders/api/v1/orders/session/AAAAAAA", {
+fetch("/orders/api/v1/orders/AAAAAAA", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(
@@ -596,7 +596,7 @@ This is the result
 ### Create a new order in invalid session with id `BBBBBBB`
 
 ```javascript
-fetch("/orders/api/v1/orders/session/BBBBBBB", {
+fetch("/orders/api/v1/orders/BBBBBBB", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(
