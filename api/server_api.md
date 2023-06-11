@@ -420,11 +420,11 @@ Invalid session id
 
 <br/>
 
-## 📡 Orders: `/orders`
+## 📡 Orders: `/api/v1`
 
 Logic to manage the orders made by the clients in a session.
 
-<details><summary> <b>GET <code>/orders/:session_id</code></b></summary>
+<details><summary> <b>GET <code>/api/v1/orders/:session_id</code></b></summary>
 
 Fetch all the orders of a session
 
@@ -440,7 +440,7 @@ Fetch all the orders of a session
 ### Get all the orders of the session with id `AAAAAAA`
 
 ```javascript
-fetch("/orders/api/v1/orders/AAAAAAA", {
+fetch("/api/v1/api/v1/orders/AAAAAAA", {
   method: "GET",
 })
 .then(response => response.json()) // If valid
@@ -499,7 +499,7 @@ This is the result
 ### Attempt to get all the orders with invalid session_id `AAAAAAA`
 
 ```javascript
-fetch("/orders/api/v1/orders/AAAAAAA", {
+fetch("/api/v1/api/v1/orders/AAAAAAA", {
   method: "GET",
 })
 .then(response => response.json()) // If valid
@@ -522,7 +522,7 @@ Invalid session id
 
 </details>
 
-<details><summary> <b>POST <code>/orders/:session_id</code></b></summary>
+<details><summary> <b>POST <code>/api/v1/orders/:session_id</code></b></summary>
 
 Create a new order in a session
 
@@ -538,7 +538,7 @@ Create a new order in a session
 ### Create a new order in the session with id `AAAAAAA`
 
 ```javascript
-fetch("/orders/api/v1/orders/AAAAAAA", {
+fetch("/api/v1/api/v1/orders/AAAAAAA", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(
@@ -596,7 +596,7 @@ This is the result
 ### Create a new order in invalid session with id `BBBBBBB`
 
 ```javascript
-fetch("/orders/api/v1/orders/BBBBBBB", {
+fetch("/api/v1/api/v1/orders/BBBBBBB", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(
@@ -709,7 +709,7 @@ Allows to fetch all files in the public directory of the installation volume.
 ### Get QR png
 
 ```javascript
-fetch("//qr/AAAAAAA.png", {
+fetch("/qr/AAAAAAA.png", {
   method: "GET",
 })
 .then(response => response.json()) // If valid
@@ -731,7 +731,7 @@ This is the result
 ### Get qr that does not exist
 
 ```javascript
-fetch("//qr/BBBBBBB.png", {
+fetch("/qr/BBBBBBB.png", {
   method: "GET",
 })
 .then(response => response.json()) // If valid
@@ -748,6 +748,38 @@ This is the result
 404
 
 "QR not found. Are you sure the QR should be valid?"
+```
+
+</details>
+
+</details>
+
+<details><summary> <b>OPTIONS <code>/*</code></b></summary>
+
+CORS preflight request.
+
+<details><summary>Examples</summary>
+
+### CORS preflight request
+
+```javascript
+fetch("//", {
+  method: "OPTIONS",
+})
+.then(response => response.json()) // If valid
+//.then(response => response.text()) // If invalid
+.then(json => console.log(json));
+.catch(error => console.error(error));
+```
+
+Response:
+
+
+
+```json
+204
+
+
 ```
 
 </details>

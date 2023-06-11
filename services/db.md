@@ -1,3 +1,10 @@
+# Database
+This service contains the data of the project (except the file resources). It is a dockerized PostgreSQL database.
+
+It is not open to the public, only the [server](server.md) can access it. The [setup service](setup_service.md) is used to initialize the database.
+
+## ER Diagram:
+
 ```mermaid
 erDiagram
     product {
@@ -11,7 +18,6 @@ erDiagram
     allergy {
         id id
         str name
-        img_id icon
     }
 
     product-allergy {
