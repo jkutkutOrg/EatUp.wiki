@@ -1,3 +1,5 @@
+**Note**: This section is outdated. Please, refer to the [Wiki page](./Home.md) for the latest information.
+
 Here you can find the individual project analysis made to come up with the dimensions of the project.
 
 # Client prespective: By alexeses

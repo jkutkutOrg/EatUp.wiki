@@ -16,19 +16,25 @@ For an optimal setup and usage experience with Eatup, it's important that your s
 1. Building and Installing: The Eatup Android application can be built and installed using Android Studio. With Android Studio and Java 16 installed on your system, open the Eatup application project. Once the project is loaded, select 'Build' > 'Make Project' from the menu to compile the application. Upon successful build, connect your Android device to your system. Ensure that 'USB Debugging' is enabled on your device. From the Android Studio device dropdown menu, select your connected device and hit 'Run' ('Shift + F10') to install the application on your device.
 
 ## Backend
-The process of setting up the backend has been simplified using Docker and a Makefile. The steps to follow are detailed below:
+The process of setting up the backend has been simplified using Docker.
 
-1. Running the backend: Before running the backend, the script will prompt you for some values. Fill in the fields as prompted and run the following command to start the backend server:
+The steps to follow are detailed below:
+
+### Start setup service
 ```bash
-make run
+curl -sSL https://raw.githubusercontent.com/jkutkutorg/EatUp/main/setup/start.sh | bash
 ```
-This command will start the Docker container of the backend and run it on the specified port.
+This command will start the Docker container for the setup service. Once done, you can access the setup service at the URL provided in the terminal.
 
-2. Stopping the server: When you wish to stop the backend server, you can do so by running the following command:
+### Stop:
+First, stop the containers making use of the setup service. Once done, you can stop the setup service using the following command:
 ```bash
-make stop
+docker stop eatup_setup
 ```
-
-This will halt the Docker container for the backend, thus freeing up the port it was utilizing.
 
 We trust this user manual will guide you well in setting up and using Eatup. Should you encounter any difficulties or have further questions, please do not hesitate to contact us.
+
+## Development:
+To develop the project, each service contains a `Makefile` with the commands needed to build and run, publish and manage the service.
+
+Keep in mind that the logic needed to build a project with this many services is not trivial, requiring some experience with the project. If you want to develop the project, please contact us.
