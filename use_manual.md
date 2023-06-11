@@ -13,7 +13,7 @@ For an optimal setup and usage experience with Eatup, it's important that your s
 4. **Java**: The Android application for Eatup is developed using Java. Make sure Java 16 or higher is installed on your system to compile and run the Android application.
 
 ## Application
-1. Building and Installing: The Eatup Android application can be built and installed using Android Studio. With Android Studio and Java 17 installed on your system, open the Eatup application project. Once the project is loaded, select 'Build' > 'Make Project' from the menu to compile the application. Upon successful build, connect your Android device to your system. Ensure that 'USB Debugging' is enabled on your device. From the Android Studio device dropdown menu, select your connected device and hit 'Run' ('Shift + F10') to install the application on your device.
+1. Building and Installing: The Eatup Android application can be built and installed using Android Studio. With Android Studio and Java 16 installed on your system, open the Eatup application project. Once the project is loaded, select 'Build' > 'Make Project' from the menu to compile the application. Upon successful build, connect your Android device to your system. Ensure that 'USB Debugging' is enabled on your device. From the Android Studio device dropdown menu, select your connected device and hit 'Run' ('Shift + F10') to install the application on your device.
 
 ## Backend
 The process of setting up the backend has been simplified using Docker and a Makefile. The steps to follow are detailed below:
